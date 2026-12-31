@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore the interactive satellite downlink ground-station diagram."
+    >
+    <meta name="theme-color" content="#1A0C0A">
+    <title>Satellite Downlink Block Diagram | MCF</title>
+    <link rel="stylesheet" href="css/styles.css?v=13">
+    <link rel="stylesheet" href="css/downlink-architecture.css?v=4">
+    <script src="js/app.js?v=2" defer></script>
+    <script src="js/downlink-diagram.js?v=3" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="masthead-logo mcf-logo" href="index.html#home" aria-label="MCF home">
+        <img src="assets/images/mcf-logo-transparent.png" alt="MCF">
+      </a>
+
+      <div class="masthead-title">
+        <h1>MASTER CONTROL FACILITY</h1>
+        <p class="masthead-location">Hassan, Karnataka</p>
+        <p class="masthead-government">Indian Space Research Organisation · Department of Space · Government of India</p>
+      </div>
+
+      <a class="masthead-logo isro-logo" href="index.html#home" aria-label="ISRO home">
+        <img src="assets/images/isro-logo-transparent.png" alt="ISRO">
+      </a>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="site-nav-inner">
+        <a class="nav-link" href="index.html#home">HOME</a>
+        <a class="nav-link is-current" href="#downlink-block-diagram" aria-current="location">DOWNLINK</a>
+        <a class="nav-link" href="uplink-block-diagram.html?v=uplink-rf-20261228">UPLINK</a>
+      </div>
+    </nav>
+
+    <main>
+      <section
+        class="content-section block-diagram-section downlink-section"
+        id="downlink-block-diagram"
+        aria-labelledby="downlink-block-diagram-title"
+      >
+        <div class="section-heading">
+          <h2 id="downlink-block-diagram-title">Satellite Downlink Ground Station Block Diagram</h2>
+        </div>
+
+        <div class="downlink-animation-controls" aria-label="Downlink signal animation controls">
+          <button
+            class="downlink-animation-toggle"
+            id="downlink-animation-toggle"
+            type="button"
+            aria-pressed="false"
+          >Pause signals</button>
+          <label class="downlink-speed-control" for="downlink-signal-speed">
+            <span>Signal speed</span>
+            <input id="downlink-signal-speed" type="range" min="0.5" max="2" step="0.25" value="1">
+            <output id="downlink-signal-speed-value" for="downlink-signal-speed">1×</output>
+          </label>
+        </div>
+
+        <div class="downlink-document-scroll" role="region" aria-label="Scrollable downlink ground station diagram" tabindex="0">
+          <div class="downlink-canvas" id="downlink-canvas">
+            <div class="downlink-zones" aria-label="Downlink departments">
+              <button class="downlink-zone downlink-zone-baseband" type="button" data-department="baseband" aria-label="Select Baseband department" aria-pressed="false">
+                <span>BASEBAND DEPARTMENT</span>
+              </button>
+              <button class="downlink-zone downlink-zone-servo" type="button" data-department="servo" aria-label="Select Antenna and Servo department" aria-pressed="false">
+                <span>ANTENNA / SERVO DEPARTMENT</span>
+              </button>
+              <a class="downlink-zone downlink-zone-rf" href="downlink-rf-circuit/index.html" data-department="rf" aria-label="Open the Downlink RF circuit diagram">
+                <span>RF DEPARTMENT</span>
+              </a>
+            </div>
+
+            <svg class="downlink-wiring" viewBox="0 0 1344 768" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <path id="downlink-route-monitor-baseband" d="M 286 267 H 230"/>
+                <path id="downlink-route-baseband-matrix" d="M 632 267 H 577"/>
+                <path id="downlink-route-matrix-ofrf" d="M 824 264 H 700"/>
+                <path id="downlink-route-ofrf-rfof" d="M 958 264 H 888"/>
+                <path id="downlink-route-rfof-converter" d="M 1092 268 H 1022"/>
+                <path id="downlink-route-lna-switch-converter-switching" d="M 1242 515 V 455"/>
+                <path id="downlink-route-converter-switching-converter" d="M 1223 360 V 332"/>
+                <path id="downlink-route-converter-switching-unit" d="M 1128 405 H 1081"/>
+                <path id="downlink-route-switching-unit-ui" d="M 924 405 H 884"/>
+                <path id="downlink-route-dish-feed" d="M 216 551 H 307"/>
+                <path id="downlink-route-feed-diplexer" d="M 452 551 H 560"/>
+                <path id="downlink-route-diplexer-coupler" d="M 672 551 H 776"/>
+                <path id="downlink-route-coupler-lna-unit" d="M 875 551 H 919"/>
+                <path id="downlink-route-lna-unit-lna" d="M 1045 551 H 1088"/>
+                <path id="downlink-route-lna-lna-switch" d="M 1152 551 H 1196"/>
+                <path id="downlink-route-lna-control-cable" d="M 982 595 V 614"/>
+                <path id="downlink-route-control-ui" d="M 1045 642 H 1088"/>
+              </defs>
+
+              <g class="downlink-wires">
+                <use href="#downlink-route-monitor-baseband"/>
+                <use href="#downlink-route-baseband-matrix"/>
+                <use href="#downlink-route-matrix-ofrf"/>
+                <use href="#downlink-route-ofrf-rfof"/>
+                <use href="#downlink-route-rfof-converter"/>
+                <use href="#downlink-route-lna-switch-converter-switching"/>
+                <use href="#downlink-route-converter-switching-converter"/>
+                <use href="#downlink-route-converter-switching-unit"/>
+                <use href="#downlink-route-switching-unit-ui"/>
+                <use href="#downlink-route-dish-feed"/>
+                <use href="#downlink-route-feed-diplexer"/>
+                <use href="#downlink-route-diplexer-coupler"/>
+                <use href="#downlink-route-coupler-lna-unit"/>
+                <use href="#downlink-route-lna-unit-lna"/>
+                <use href="#downlink-route-lna-lna-switch"/>
+                <use href="#downlink-route-lna-control-cable"/>
+                <use href="#downlink-route-control-ui"/>
+              </g>
+
+              <g class="downlink-signals">
+                <use class="downlink-signal" href="#downlink-route-monitor-baseband"/>
+                <use class="downlink-signal" href="#downlink-route-baseband-matrix"/>
+                <use class="downlink-signal" href="#downlink-route-matrix-ofrf"/>
+                <use class="downlink-signal" href="#downlink-route-ofrf-rfof"/>
+                <use class="downlink-signal" href="#downlink-route-rfof-converter"/>
+                <use class="downlink-signal" href="#downlink-route-lna-switch-converter-switching"/>
+                <use class="downlink-signal" href="#downlink-route-converter-switching-converter"/>
+                <use class="downlink-signal" href="#downlink-route-converter-switching-unit"/>
+                <use class="downlink-signal" href="#downlink-route-switching-unit-ui"/>
+                <use class="downlink-signal" href="#downlink-route-dish-feed"/>
+                <use class="downlink-signal" href="#downlink-route-feed-diplexer"/>
+                <use class="downlink-signal" href="#downlink-route-diplexer-coupler"/>
+                <use class="downlink-signal" href="#downlink-route-coupler-lna-unit"/>
+                <use class="downlink-signal" href="#downlink-route-lna-unit-lna"/>
+                <use class="downlink-signal" href="#downlink-route-lna-lna-switch"/>
+                <use class="downlink-signal downlink-control-signal" href="#downlink-route-lna-control-cable"/>
+                <use class="downlink-signal downlink-control-signal" href="#downlink-route-control-ui"/>
+              </g>
+            </svg>
+
+            <div class="downlink-components">
+              <figure class="downlink-item downlink-photo-card downlink-monitor">
+                <figcaption>SCC / MONITOR</figcaption>
+                <img src="assets/images/uplink-control-room.png" alt="Satellite control centre monitoring room">
+              </figure>
+
+              <div class="downlink-item downlink-block downlink-baseband-unit" role="group" aria-label="Integrated Baseband Unit containing Demodulator and Decoder" tabindex="0">
+                <div class="downlink-block-title">INTEGRATED BASEBAND UNIT</div>
+                <div class="downlink-baseband-contents">
+                  <div class="downlink-baseband-part">DEMODULATOR</div>
+                  <div class="downlink-baseband-part">DECODER</div>
+                </div>
+              </div>
+
+              <div class="downlink-item downlink-block downlink-matrix downlink-vertical-block" role="group" aria-label="Downlink Switching Matrix" tabindex="0">
+                <span>DOWNLINK SWITCHING MATRIX</span>
+              </div>
+              <div class="downlink-item downlink-block downlink-ifrf" role="group" aria-label="OFRF" tabindex="0">OFRF</div>
+              <div class="downlink-item downlink-block downlink-rfif" role="group" aria-label="RFOF" tabindex="0">RFOF</div>
+
+              <figure class="downlink-item downlink-photo-card downlink-converter">
+                <figcaption>DOWN CONVERTER</figcaption>
+                <img src="assets/images/uplink-equipment-unit.png" alt="Down converter equipment">
+              </figure>
+
+              <div class="downlink-item downlink-block downlink-rf-ui" role="group" aria-label="RF department user interface" tabindex="0">UI</div>
+              <div class="downlink-item downlink-block downlink-rf-switching-unit" role="group" aria-label="Switching unit" tabindex="0">Switching unit</div>
+              <div class="downlink-item downlink-block downlink-converter-switching" role="group" aria-label="Downlink converter switching" tabindex="0">Downlink converter switching</div>
+
+              <figure class="downlink-item downlink-photo-card downlink-dish">
+                <figcaption>SATELLITE DISH</figcaption>
+                <img src="assets/images/uplink-antenna.jpeg" alt="Satellite dish antenna">
+              </figure>
+
+              <div class="downlink-item downlink-block downlink-feed" role="group" aria-label="Feed and Servo" tabindex="0">FEED / SERVO</div>
+              <div class="downlink-item downlink-block downlink-diplexer" role="group" aria-label="Diplexer OMT" tabindex="0">DIPLEXER<br>(OMT)</div>
+              <div class="downlink-item downlink-block downlink-coupler" role="group" aria-label="Coupler" tabindex="0">COUPLER</div>
+              <div class="downlink-item downlink-block downlink-lna-unit" role="group" aria-label="LNA Switching Unit" tabindex="0">LNA<br>SWITCHING<br>UNIT</div>
+              <div class="downlink-item downlink-block downlink-lna" role="group" aria-label="LNA" tabindex="0">LNA</div>
+              <div class="downlink-item downlink-block downlink-lna-switch" role="group" aria-label="LNA Switch" tabindex="0">LNA<br>SWITCH</div>
+
+              <div class="downlink-item downlink-block downlink-downlink-unit" role="group" aria-label="Downlink Unit" tabindex="0">DOWNLINK UNIT</div>
+              <div class="downlink-item downlink-block downlink-local-ui" role="group" aria-label="Downlink user interface" tabindex="0">UI</div>
+              <span class="downlink-item downlink-control-cable-label">CONTROL CABLE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <img src="assets/images/mcf-logo-transparent.png" alt="" width="58" height="46">
+      <p>MASTER CONTROL FACILITY · HASSAN</p>
+      <span>INDIAN SPACE RESEARCH ORGANISATION</span>
+    </footer>
+  </body>
+</html>

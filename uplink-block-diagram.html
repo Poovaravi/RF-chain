@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore the interactive satellite uplink ground-station diagram."
+    >
+    <meta name="theme-color" content="#1A0C0A">
+    <title>Satellite Uplink Block Diagram | MCF</title>
+    <link rel="stylesheet" href="css/styles.css?v=15">
+    <link rel="stylesheet" href="css/uplink-architecture.css?v=16">
+    <script src="js/app.js?v=2" defer></script>
+    <script src="js/uplink-diagram.js?v=5" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="masthead-logo mcf-logo" href="index.html#home" aria-label="MCF home">
+        <img src="assets/images/mcf-logo-transparent.png" alt="MCF">
+      </a>
+
+      <div class="masthead-title">
+        <h1>MASTER CONTROL FACILITY</h1>
+        <p class="masthead-location">Hassan, Karnataka</p>
+        <p class="masthead-government">Indian Space Research Organisation · Department of Space · Government of India</p>
+      </div>
+
+      <a class="masthead-logo isro-logo" href="index.html#home" aria-label="ISRO home">
+        <img src="assets/images/isro-logo-transparent.png" alt="ISRO">
+      </a>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="site-nav-inner">
+        <a class="nav-link" href="index.html#home">HOME</a>
+        <a class="nav-link" href="downlink-block-diagram.html?v=downlink-20261228">DOWNLINK</a>
+        <a class="nav-link is-current" href="#uplink-block-diagram" aria-current="location">UPLINK</a>
+      </div>
+    </nav>
+
+    <main>
+      <section
+        class="content-section block-diagram-section uplink-section"
+        id="uplink-block-diagram"
+        aria-labelledby="uplink-block-diagram-title"
+      >
+        <div class="section-heading">
+          <h2 id="uplink-block-diagram-title">Satellite Uplink Ground Station Block Diagram</h2>
+        </div>
+
+        <div class="uplink-animation-controls" aria-label="Signal animation controls">
+          <button
+            class="uplink-animation-toggle"
+            id="uplink-animation-toggle"
+            type="button"
+            aria-pressed="false"
+          >Pause signals</button>
+          <label class="uplink-speed-control" for="uplink-signal-speed">
+            <span>Signal speed</span>
+            <input id="uplink-signal-speed" type="range" min="0.5" max="2" step="0.25" value="1">
+            <output id="uplink-signal-speed-value" for="uplink-signal-speed">1×</output>
+          </label>
+        </div>
+
+        <div class="uplink-document-scroll" role="region" aria-label="Scrollable original uplink diagram" tabindex="0">
+          <div class="uplink-canvas" id="uplink-canvas">
+            <div class="uplink-zones" aria-label="Uplink departments">
+              <button class="uplink-zone uplink-area-baseband" type="button" data-department="baseband" aria-label="Select Baseband department" aria-pressed="false">
+                <span>BASEBAND</span>
+              </button>
+              <button class="uplink-zone uplink-area-antenna" type="button" data-department="servo" aria-label="Select Servo department" aria-pressed="false">
+                <span>SERVO</span>
+              </button>
+              <a class="uplink-zone uplink-area-switching" href="uplink-rf-block-diagram.html" data-department="rf" aria-label="Open the Uplink RF System block diagram">
+                <span>RF</span>
+              </a>
+            </div>
+
+            <svg class="uplink-wiring" viewBox="0 0 1145 707" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="uplink-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z"/>
+                </marker>
+                <path id="uplink-route-control-baseband" d="M 173 116 H 220"/>
+                <path id="uplink-route-baseband-matrix" d="M 402 122 H 451"/>
+                <path id="uplink-route-matrix-ifof" d="M 491 120 H 505"/>
+                <path id="uplink-route-ifof-ofif" d="M 554 120 H 713"/>
+                <path id="uplink-route-ofif-unit" d="M 762 120 H 770"/>
+                <path id="uplink-route-unit-cabinet" d="M 935 120 H 995"/>
+                <path id="uplink-route-cabinet-switching" d="M 1075 203 V 340 H 1020"/>
+                <path id="uplink-route-switching-coupler" d="M 971 340 H 894"/>
+                <path id="uplink-route-coupler-diplexer" d="M 859 340 H 590"/>
+                <path id="uplink-route-diplexer-feed" d="M 460 347 H 364"/>
+                <path id="uplink-route-feed-antenna" d="M 281 347 H 181"/>
+                <path id="uplink-route-switching-unit" d="M 980 413 V 420"/>
+                <path id="uplink-route-unit-interface" d="M 980 464 V 526"/>
+              </defs>
+
+              <g class="uplink-wires">
+                <use href="#uplink-route-control-baseband"/>
+                <use href="#uplink-route-baseband-matrix"/>
+                <use href="#uplink-route-matrix-ifof"/>
+                <use href="#uplink-route-ifof-ofif"/>
+                <use href="#uplink-route-ofif-unit"/>
+                <use href="#uplink-route-unit-cabinet"/>
+                <use href="#uplink-route-cabinet-switching"/>
+                <use href="#uplink-route-switching-coupler"/>
+                <use href="#uplink-route-coupler-diplexer"/>
+                <use href="#uplink-route-diplexer-feed"/>
+                <use href="#uplink-route-feed-antenna"/>
+                <use href="#uplink-route-switching-unit"/>
+                <use href="#uplink-route-unit-interface"/>
+              </g>
+
+              <g class="uplink-signals">
+                <use class="uplink-signal" href="#uplink-route-control-baseband"/>
+                <use class="uplink-signal" href="#uplink-route-baseband-matrix"/>
+                <use class="uplink-signal" href="#uplink-route-matrix-ifof"/>
+                <use class="uplink-signal" href="#uplink-route-ifof-ofif"/>
+                <use class="uplink-signal" href="#uplink-route-ofif-unit"/>
+                <use class="uplink-signal" href="#uplink-route-unit-cabinet"/>
+                <use class="uplink-signal" href="#uplink-route-cabinet-switching"/>
+                <use class="uplink-signal" href="#uplink-route-switching-coupler"/>
+                <use class="uplink-signal" href="#uplink-route-coupler-diplexer"/>
+                <use class="uplink-signal" href="#uplink-route-diplexer-feed"/>
+                <use class="uplink-signal" href="#uplink-route-feed-antenna"/>
+                <use class="uplink-signal" href="#uplink-route-switching-unit"/>
+                <use class="uplink-signal" href="#uplink-route-unit-interface"/>
+              </g>
+
+              <g class="uplink-connector-nodes">
+                <circle cx="500" cy="120" r="3"/>
+                <circle cx="708" cy="120" r="3"/>
+              </g>
+            </svg>
+
+            <div class="uplink-components">
+              <img
+                class="uplink-item uplink-control-room"
+                src="assets/images/uplink-control-room.png"
+                alt="Control room"
+              >
+              <img
+                class="uplink-item uplink-equipment-unit"
+                src="assets/images/uplink-equipment-unit.png"
+                alt="Equipment unit"
+              >
+              <img
+                class="uplink-item uplink-equipment-cabinet"
+                src="assets/images/uplink-equipment-cabinet.png"
+                alt="Equipment cabinet"
+              >
+              <img
+                class="uplink-item uplink-antenna"
+                src="assets/images/uplink-antenna.jpeg"
+                alt="Parabolic dish antenna"
+              >
+
+              <div class="uplink-item uplink-block uplink-baseband-unit" role="group" aria-label="Integrated Baseband Unit" tabindex="0">
+                <div class="uplink-baseband-title">INTEGRATED BASEBAND UNIT</div>
+                <div class="uplink-baseband-contents">
+                  <div class="uplink-baseband-part">ENCODER</div>
+                  <div class="uplink-baseband-part">MODULATOR</div>
+                </div>
+              </div>
+              <div class="uplink-item uplink-block uplink-matrix uplink-vertical-block" role="group" aria-label="Uplink Switching Matrix" tabindex="0">
+                <span>UPLINK SWITCHING MATRIX</span>
+              </div>
+              <div class="uplink-item uplink-block uplink-ifof" role="group" aria-label="IFOF" tabindex="0">IFOF</div>
+              <div class="uplink-item uplink-block uplink-ofif" role="group" aria-label="OFIF" tabindex="0">OFIF</div>
+              <div class="uplink-item uplink-block uplink-feed" role="group" aria-label="Feed" tabindex="0">Feed</div>
+              <div class="uplink-item uplink-block uplink-diplexer" role="group" aria-label="Diplexer" tabindex="0">Diplexer</div>
+              <div class="uplink-item uplink-block uplink-coupler uplink-vertical-block" role="group" aria-label="Coupler" tabindex="0">
+                <span>coupler</span>
+              </div>
+              <div class="uplink-item uplink-block uplink-switching-unit uplink-vertical-block" role="group" aria-label="Uplink Switching Unit" tabindex="0">
+                <span>UPLINK SWITCHING UNIT</span>
+              </div>
+              <div class="uplink-item uplink-block uplink-switching-label" role="group" aria-label="Switching unit" tabindex="0">Switching unit</div>
+              <div class="uplink-item uplink-block uplink-user-interface" role="group" aria-label="User Interface" tabindex="0">User Interface</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <img src="assets/images/mcf-logo-transparent.png" alt="" width="58" height="46">
+      <p>MASTER CONTROL FACILITY · HASSAN</p>
+      <span>INDIAN SPACE RESEARCH ORGANISATION</span>
+    </footer>
+  </body>
+</html>

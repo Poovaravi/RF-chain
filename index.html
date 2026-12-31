@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="An educational overview of ISRO's Master Control Facility at Hassan."
+    >
+    <meta name="theme-color" content="#1A0C0A">
+    <title>Master Control Facility | ISRO</title>
+    <link rel="stylesheet" href="css/styles.css?v=12">
+    <script src="js/app.js?v=2" defer></script>
+    <script src="js/home-ambient-audio.js?v=5" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="masthead-logo mcf-logo" href="#home" aria-label="MCF home">
+        <img src="assets/images/mcf-logo-transparent.png" alt="MCF">
+      </a>
+
+      <div class="masthead-title">
+        <h1>MASTER CONTROL FACILITY</h1>
+        <p class="masthead-location">Hassan, Karnataka</p>
+        <p class="masthead-government">Indian Space Research Organisation · Department of Space · Government of India</p>
+      </div>
+
+      <a class="masthead-logo isro-logo" href="#home" aria-label="ISRO home">
+        <img src="assets/images/isro-logo-transparent.png" alt="ISRO">
+      </a>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="site-nav-inner">
+        <a class="nav-link is-current" href="#home" aria-current="location">HOME</a>
+        <a class="nav-link" href="#about">ABOUT</a>
+        <a class="nav-link" href="#internal-division">INTERNAL DIVISION</a>
+        <a class="nav-link" href="#functions">FUNCTIONS</a>
+        <a class="nav-link" href="#operations">OPERATIONS</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero-section" id="home" aria-label="Satellite communication animation">
+        <div class="hero-inner">
+          <figure class="hero-video-player">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              loop
+              poster="assets/images/satellite-communication-poster.png"
+              aria-label="Looping satellite communication animation with the supplied space sound; use the built-in controls to play and adjust or mute sound"
+            >
+              <source src="assets/videos/satellite-communication.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+              <a href="assets/videos/satellite-communication.mp4">Open or download the animation.</a>
+            </video>
+            <audio id="space-ambience" loop preload="auto" hidden>
+              <source src="assets/audio/space-sound.mp3" type="audio/mpeg">
+            </audio>
+            <a class="video-direction-link video-direction-link-downlink" href="downlink-block-diagram.html?v=downlink-20261228">
+              <span aria-hidden="true">↓</span> Downlink
+            </a>
+            <a class="video-direction-link video-direction-link-uplink" href="uplink-block-diagram.html?v=uplink-rf-20261228">
+              <span aria-hidden="true">↑</span> Uplink
+            </a>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-section about-section" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <h2 id="about-title">About MCF</h2>
+          <p>A concise introduction to the Master Control Facility.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-information">
+            <p class="about-summary">
+              MCF (Master Control Facility) is an ISRO centre responsible for
+              monitoring and controlling India’s geostationary and geosynchronous satellites.
+            </p>
+
+            <dl class="fact-list">
+              <div><dt>Established</dt><dd>1982 · Hassan, Karnataka</dd></div>
+              <div><dt>Locations</dt><dd>Hassan, Karnataka · Bhopal, Madhya Pradesh</dd></div>
+              <div><dt>Organisation</dt><dd>Indian Space Research Organisation (ISRO)</dd></div>
+              <div><dt>Role</dt><dd>Satellite monitoring, tracking and control</dd></div>
+              <div><dt>Programmes</dt><dd>INSAT · GSAT · EOS · CMS · IRNSS</dd></div>
+            </dl>
+
+            <blockquote class="about-quote">
+              “MCF ensures the monitoring, control and operational health of
+              India’s geostationary satellites.”
+            </blockquote>
+          </div>
+
+          <figure class="facility-figure">
+            <img
+              src="assets/images/mcf-hassan-building-source.png"
+              alt="Master Control Facility campus building in Hassan"
+              width="709"
+              height="377"
+              loading="lazy"
+            >
+            <figcaption>Master Control Facility · Hassan, Karnataka</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-section division-section" id="internal-division" aria-labelledby="division-title">
+        <div class="section-heading">
+          <h2 id="division-title">Internal Division</h2>
+          <p>Three key divisions at the Master Control Facility.</p>
+        </div>
+
+        <div class="division-grid">
+          <article class="division-card">
+            <h3>Spacecraft Control Centre</h3>
+            <img class="division-image" src="assets/images/spacecraft-control-centre.png" alt="Operators monitoring satellite consoles in the Spacecraft Control Centre">
+            <p>Manages continuous operations for on-orbit satellites by monitoring telemetry, sending commands, and handling station-keeping throughout each satellite's lifespan.</p>
+          </article>
+          <article class="division-card">
+            <h3>Mission Control Centre (LCC)</h3>
+            <img class="division-image" src="assets/images/mission-control-centre-lcc.png" alt="Operators at consoles in the Mission Control Centre">
+            <p>Monitors satellite health through telemetry and sends corrective commands, especially during launch and initial orbit.</p>
+          </article>
+          <article class="division-card">
+            <h3>Earth Station</h3>
+            <img class="division-image" src="assets/images/earth-station-antennas.png" alt="Large satellite antennas at the Earth Station">
+            <p>Provides communication between satellites and the MCF through antennas such as FMA, FCA, and LMA.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section functions-section" id="functions" aria-labelledby="functions-title">
+        <div class="section-heading">
+          <h2 id="functions-title">Major Functions</h2>
+          <p>Core satellite monitoring and control responsibilities.</p>
+        </div>
+
+        <div class="function-grid">
+          <article class="function-card">
+            <span class="function-icon" aria-hidden="true">◎</span>
+            <h3>Monitoring</h3>
+            <p>Continuously receives and analyzes real-time telemetry data to track the health, power, temperature, and subsystem status of satellites around the clock.</p>
+          </article>
+          <article class="function-card">
+            <span class="function-icon" aria-hidden="true">⌖</span>
+            <h3>Tracking</h3>
+            <p>Determines the exact position, velocity, and trajectory of the spacecraft using precision ranging and antenna angle measurements from the Earth stations.</p>
+          </article>
+          <article class="function-card">
+            <span class="function-icon" aria-hidden="true">↑</span>
+            <h3>Commanding</h3>
+            <p>Transmits encrypted telecommands via uplink RF signals to execute maneuvers, switch payloads, deploy subsystems, and resolve on-orbit anomalies.</p>
+          </article>
+          <article class="function-card">
+            <span class="function-icon" aria-hidden="true">↻</span>
+            <h3>Orbit Management</h3>
+            <p>Plans and executes orbit-raising burns during LEOP, performs regular station-keeping maneuvers to hold the satellite in its assigned slot, and manages end-of-life re-orbiting.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section operations-section" id="operations" aria-labelledby="operations-title">
+        <div class="section-heading">
+          <h2 id="operations-title">Major Operations</h2>
+          <p>Key phases in the operational life of a satellite.</p>
+        </div>
+
+        <ol class="operation-timeline">
+          <li class="operation-card">
+            <span class="operation-marker" aria-hidden="true"></span>
+            <h3>LEOP</h3>
+            <p>Launch and Early Orbit Phase.</p>
+          </li>
+          <li class="operation-card">
+            <span class="operation-marker" aria-hidden="true"></span>
+            <h3>IOT</h3>
+            <p>In-Orbit Testing of satellite payloads.</p>
+          </li>
+          <li class="operation-card">
+            <span class="operation-marker" aria-hidden="true"></span>
+            <h3>On-Orbit Operations</h3>
+            <p>Continuous satellite monitoring and control.</p>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <img src="assets/images/mcf-logo-transparent.png" alt="" width="58" height="46">
+      <p>MASTER CONTROL FACILITY · HASSAN</p>
+      <span>INDIAN SPACE RESEARCH ORGANISATION</span>
+    </footer>
+  </body>
+</html>

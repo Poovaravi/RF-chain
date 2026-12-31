@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downlink RF Circuit Diagram | MCF</title>
+  <link rel="stylesheet" href="../css/styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <header class="masthead">
+    <a class="masthead-logo mcf-logo" href="../index.html#home" aria-label="MCF home">
+      <img src="../assets/images/mcf-logo-transparent.png" alt="MCF">
+    </a>
+    <div class="masthead-title">
+      <h1>MASTER CONTROL FACILITY</h1>
+      <p class="masthead-location">Hassan, Karnataka</p>
+      <p class="masthead-government">Indian Space Research Organisation · Department of Space · Government of India</p>
+    </div>
+    <a class="masthead-logo isro-logo" href="../index.html#home" aria-label="ISRO home">
+      <img src="../assets/images/isro-logo-transparent.png" alt="ISRO">
+    </a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="site-nav-inner">
+      <a class="nav-link" href="../index.html#home">HOME</a>
+      <a class="nav-link is-current" href="../downlink-block-diagram.html" aria-current="location">DOWNLINK</a>
+      <a class="nav-link" href="../uplink-block-diagram.html">UPLINK</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">DOWNLINK RF RECEIVER</p>
+        <h2 class="diagram-page-heading">Interactive RF Signal Flow</h2>
+        <p class="intro">Activate any switch to change its port connections and observe the resulting signal paths.</p>
+      </div>
+      <div class="position-card" aria-live="polite">
+        <span class="position-label">CURRENT SWITCH POSITIONS</span>
+        <strong id="position-status"></strong>
+      </div>
+      <a class="rf-circuit-back" href="../downlink-block-diagram.html">Back to Downlink</a>
+    </header>
+
+    <section class="diagram-card" aria-label="Interactive RF signal-flow diagram">
+      <div class="diagram-toolbar">
+        <div class="legend"><span class="legend-line" aria-hidden="true"></span><span>Active signal path</span></div>
+        <div class="controls" role="group" aria-label="Set all RF switches">
+          <button class="position-button" type="button" data-position="1" aria-pressed="false">All Position 1</button>
+          <button class="position-button" type="button" data-position="2" aria-pressed="false">All Position 2</button>
+        </div>
+      </div>
+      <div class="diagram-scroll">
+        <svg id="receiver-diagram" viewBox="0 0 2380 1040" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">Horizontal interactive RF signal flow with four independently controlled waveguide switches</title>
+          <desc id="diagram-desc">The diplexer feeds SW1 and SW2. Switch arcs route the signal through the LNAs and SW3 or SW4 into parallel POL1 and POL2 processing blocks, joined at three dotted coupling points before the shared output.</desc>
+          <defs>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#71869b"/></marker>
+            <marker id="arrow-signal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#41d9c2"/></marker>
+          </defs>
+
+          <text class="section-title input-title" x="155" y="350">INPUT</text>
+          <path class="wire" d="M155 372 V435" marker-end="url(#arrow-muted)"/><path class="signal-flow" d="M155 372 V435"/>
+          <g class="antenna-symbol" aria-hidden="true" transform="translate(155 385)"><path d="M-18 -17 L0 7 L18 -17 M0 7 V20"/><path d="M-11 -22 L0 -7 L11 -22" class="antenna-inner"/></g>
+          <rect class="equipment" x="65" y="440" width="180" height="125" rx="9"/>
+          <text class="equipment-name" x="155" y="490">DIPLEXER</text>
+          <circle class="junction" cx="245" cy="475" r="5"/><circle class="junction" cx="245" cy="535" r="5"/>
+
+
+          <!-- Diplexer outputs through couplers to switch port 2 -->
+          <path class="wire" d="M245 475 H290 V330 H320" marker-end="url(#arrow-muted)"/><path class="signal-flow" data-link="upper-feed" d="M245 475 H290 V330 H320"/>
+          <rect class="small-component" x="320" y="307" width="100" height="46" rx="6"/><text class="small-name" x="370" y="335">COUPLER</text>
+          <path class="wire" d="M420 330 H450" marker-end="url(#arrow-muted)"/><path class="signal-flow" data-link="upper-feed" d="M420 330 H450"/>
+
+          <path class="wire" d="M245 535 H290 V720 H320" marker-end="url(#arrow-muted)"/><path class="signal-flow" data-link="lower-feed" d="M245 535 H290 V720 H320"/>
+          <rect class="small-component" x="320" y="697" width="100" height="46" rx="6"/><text class="small-name" x="370" y="725">COUPLER</text>
+          <path class="wire" d="M420 720 H450" marker-end="url(#arrow-muted)"/><path class="signal-flow" data-link="lower-feed" d="M420 720 H450"/>
+
+          <!-- Switch-to-switch and LNA connections, following numbered ports -->
+          <path class="wire" d="M590 330 H620 V620 H520 V650" marker-end="url(#arrow-muted)"/><path class="signal-flow" data-link="sw1p4-sw2p3" d="M590 330 H620 V620 H520 V650"/>
+
+          <path class="wire" d="M520 260 V205 H650" marker-end="url(#arrow-muted)"/><path class="wire" d="M770 205 H900 V230 H1120 V260" marker-end="url(#arrow-muted)"/>
+          <path class="signal-flow" data-link="sw1p3-sw3p3" d="M520 260 V205 H650"/><path class="signal-flow" data-link="sw1p3-sw3p3" d="M770 205 H900 V230 H1120 V260"/>
+          <g class="amplifier"><rect x="650" y="180" width="120" height="50" rx="6"/><path d="M675 192 L745 205 L675 218 Z"/><text class="amp-label" x="710" y="252">LNA 1</text></g>
+
+          <path class="wire" d="M520 400 V520 H650" marker-end="url(#arrow-muted)"/><path class="wire" d="M770 520 H900 V600 H1120 V650" marker-end="url(#arrow-muted)"/>
+          <path class="signal-flow" data-link="sw1p1-sw4p3" d="M520 400 V520 H650"/><path class="signal-flow" data-link="sw1p1-sw4p3" d="M770 520 H900 V600 H1120 V650"/>
+          <g class="amplifier"><rect x="650" y="495" width="120" height="50" rx="6"/><path d="M675 507 L745 520 L675 533 Z"/><text class="amp-label" x="710" y="568">LNA 3</text></g>
+
+          <path class="wire" d="M520 790 V850 H650" marker-end="url(#arrow-muted)"/><path class="wire" d="M770 850 H950 V790 H1120" marker-end="url(#arrow-muted)"/>
+          <path class="signal-flow" data-link="sw2p1-sw4p1" d="M520 790 V850 H650"/><path class="signal-flow" data-link="sw2p1-sw4p1" d="M770 850 H950 V790 H1120"/>
+          <g class="amplifier"><rect x="650" y="825" width="120" height="50" rx="6"/><path d="M675 837 L745 850 L675 863 Z"/><text class="amp-label" x="710" y="898">LNA 2</text></g>
+
+          <path class="wire" d="M1120 400 V455 H980 V720 H1050" marker-end="url(#arrow-muted)"/><path class="signal-flow" data-link="sw3p1-sw4p2" d="M1120 400 V455 H980 V720 H1050"/>
+
+          <!-- Termination on SW2 port 4 -->
+          <path class="wire" d="M590 720 H650" marker-end="url(#arrow-muted)"/><path class="signal-flow" data-link="sw2p4-term" d="M590 720 H650"/>
+          <rect class="equipment" x="650" y="690" width="110" height="60" rx="7"/>
+          <text class="equipment-name small-equipment-name" x="705" y="716">TERM</text>
+          <text class="equipment-detail" x="705" y="735">50 Ω</text>
+
+          <!-- Parallel POL processing blocks with paired vertical coupling points -->
+          <rect class="receiver-housing" x="1390" y="140" width="830" height="710" rx="14"/>
+          <text class="lane-label align-left" x="1430" y="280">POL1</text>
+          <text class="lane-label align-left" x="1430" y="675">POL2</text>
+
+          <path class="wire" d="M1190 330 H1490" marker-end="url(#arrow-muted)"/>
+          <path class="signal-flow" data-link="sw3p4-feed" d="M1190 330 H1490"/>
+          <path class="wire" d="M1190 720 H1490" marker-end="url(#arrow-muted)"/>
+          <path class="signal-flow" data-link="sw4p4-feed" d="M1190 720 H1490"/>
+
+          <rect class="processing-block lane-block" x="1490" y="295" width="540" height="70" rx="8"/>
+          <rect class="processing-block lane-block" x="1490" y="685" width="540" height="70" rx="8"/>
+          <path class="wire lane-core signal-flow" data-link="pol1-path" d="M1490 342 H2030" marker-end="url(#arrow-muted)"/>
+          <path class="wire lane-core signal-flow" data-link="pol2-path" d="M1490 732 H2030" marker-end="url(#arrow-muted)"/>
+
+          <path class="wire coupling-wire" d="M1630 342 V732"/><path class="signal-flow" data-link="dc1" d="M1630 342 V732"/>
+          <path class="wire coupling-wire" d="M1830 342 V732"/><path class="signal-flow" data-link="dc2" d="M1830 342 V732"/>
+          <path class="wire coupling-wire" d="M2030 342 V732"/><path class="signal-flow" data-link="tdc" d="M2030 342 V732"/>
+          <circle class="coupling-dot" cx="1630" cy="342" r="7"/><circle class="coupling-dot" cx="1630" cy="732" r="7"/>
+          <circle class="coupling-dot" cx="1830" cy="342" r="7"/><circle class="coupling-dot" cx="1830" cy="732" r="7"/>
+          <circle class="coupling-dot" cx="2030" cy="342" r="7"/><circle class="coupling-dot" cx="2030" cy="732" r="7"/>
+          <text class="coupling-label" x="1665" y="530">DC1</text><text class="coupling-label" x="1865" y="530">DC2</text><text class="coupling-label" x="2065" y="530">TDC</text>
+
+          <path class="wire" d="M2030 342 H2110 V531" marker-end="url(#arrow-muted)"/>
+          <path class="signal-flow" data-link="pol1-output" d="M2030 342 H2110 V531"/>
+          <path class="wire" d="M2030 732 H2110 V559" marker-end="url(#arrow-muted)"/>
+          <path class="signal-flow" data-link="pol2-output" d="M2030 732 H2110 V559"/>
+          <circle class="combiner" cx="2110" cy="545" r="14"/>
+          <path class="wire" d="M2124 545 H2220" marker-end="url(#arrow-muted)"/><path class="signal-flow" data-link="output-tail" d="M2124 545 H2220"/>
+          <rect class="output-box" x="2220" y="510" width="145" height="70" rx="8"/><text class="equipment-name" x="2292" y="552">OUTPUT</text>
+
+          <!-- Four independent switches; P3 top, P4 right, P1 bottom, P2 left -->
+          <g class="switch-unit position-1" data-switch="SW1" role="button" tabindex="0" aria-pressed="false" aria-label="SW1, Position 1: ports 2 and 4 connected to ports 3 and 1. Activate to toggle only SW1" transform="translate(450 260)">
+            <text class="switch-caption" x="70" y="-25">SW1</text>
+<rect class="switch-housing" width="140" height="140" rx="6"/><circle class="switch-cavity" cx="70" cy="70" r="48"/>
+            <path class="switch-route route-one" data-pair="2-3" d="M0 70 C38 70 39 8 70 0"/><path class="switch-route route-one" data-pair="4-1" d="M140 70 C102 70 101 132 70 140"/><path class="switch-route route-two" data-pair="2-1" d="M0 70 C38 70 39 132 70 140"/><path class="switch-route route-two" data-pair="4-3" d="M140 70 C102 70 101 8 70 0"/>
+            <circle class="port-dot" cx="0" cy="70" r="6"/><circle class="port-dot" cx="70" cy="0" r="6"/><circle class="port-dot" cx="140" cy="70" r="6"/><circle class="port-dot" cx="70" cy="140" r="6"/>
+            <text class="port-label" x="70" y="-9">PORT 3</text><text class="port-label" x="70" y="159">PORT 1</text><text class="port-label" x="-32" y="74">PORT 2</text><text class="port-label" x="172" y="74">PORT 4</text>
+          </g>
+          <g class="switch-unit position-1" data-switch="SW2" role="button" tabindex="0" aria-pressed="false" aria-label="SW2, Position 1: ports 2 and 4 connected to ports 3 and 1. Activate to toggle only SW2" transform="translate(450 650)">
+            <text class="switch-caption" x="70" y="-25">SW2</text>
+<rect class="switch-housing" width="140" height="140" rx="6"/><circle class="switch-cavity" cx="70" cy="70" r="48"/>
+            <path class="switch-route route-one" data-pair="2-3" d="M0 70 C38 70 39 8 70 0"/><path class="switch-route route-one" data-pair="4-1" d="M140 70 C102 70 101 132 70 140"/><path class="switch-route route-two" data-pair="2-1" d="M0 70 C38 70 39 132 70 140"/><path class="switch-route route-two" data-pair="4-3" d="M140 70 C102 70 101 8 70 0"/>
+            <circle class="port-dot" cx="0" cy="70" r="6"/><circle class="port-dot" cx="70" cy="0" r="6"/><circle class="port-dot" cx="140" cy="70" r="6"/><circle class="port-dot" cx="70" cy="140" r="6"/>
+            <text class="port-label" x="70" y="-9">PORT 3</text><text class="port-label" x="70" y="159">PORT 1</text><text class="port-label" x="-32" y="74">PORT 2</text><text class="port-label" x="172" y="74">PORT 4</text>
+          </g>
+          <g class="switch-unit position-1" data-switch="SW3" role="button" tabindex="0" aria-pressed="false" aria-label="SW3, Position 1: ports 2 and 4 connected to ports 3 and 1. Activate to toggle only SW3" transform="translate(1050 260)">
+            <text class="switch-caption" x="70" y="-25">SW3</text>
+<rect class="switch-housing" width="140" height="140" rx="6"/><circle class="switch-cavity" cx="70" cy="70" r="48"/>
+            <path class="switch-route route-one" data-pair="2-3" d="M0 70 C38 70 39 8 70 0"/><path class="switch-route route-one" data-pair="4-1" d="M140 70 C102 70 101 132 70 140"/><path class="switch-route route-two" data-pair="2-1" d="M0 70 C38 70 39 132 70 140"/><path class="switch-route route-two" data-pair="4-3" d="M140 70 C102 70 101 8 70 0"/>
+            <circle class="port-dot" cx="0" cy="70" r="6"/><circle class="port-dot" cx="70" cy="0" r="6"/><circle class="port-dot" cx="140" cy="70" r="6"/><circle class="port-dot" cx="70" cy="140" r="6"/>
+            <text class="port-label" x="70" y="-9">PORT 3</text><text class="port-label" x="70" y="159">PORT 1</text><text class="port-label" x="-32" y="74">PORT 2</text><text class="port-label" x="172" y="74">PORT 4</text>
+          </g>
+          <g class="switch-unit position-1" data-switch="SW4" role="button" tabindex="0" aria-pressed="false" aria-label="SW4, Position 1: ports 2 and 4 connected to ports 3 and 1. Activate to toggle only SW4" transform="translate(1050 650)">
+            <text class="switch-caption" x="70" y="-25">SW4</text>
+<rect class="switch-housing" width="140" height="140" rx="6"/><circle class="switch-cavity" cx="70" cy="70" r="48"/>
+            <path class="switch-route route-one" data-pair="2-3" d="M0 70 C38 70 39 8 70 0"/><path class="switch-route route-one" data-pair="4-1" d="M140 70 C102 70 101 132 70 140"/><path class="switch-route route-two" data-pair="2-1" d="M0 70 C38 70 39 132 70 140"/><path class="switch-route route-two" data-pair="4-3" d="M140 70 C102 70 101 8 70 0"/>
+            <circle class="port-dot" cx="0" cy="70" r="6"/><circle class="port-dot" cx="70" cy="0" r="6"/><circle class="port-dot" cx="140" cy="70" r="6"/><circle class="port-dot" cx="70" cy="140" r="6"/>
+            <text class="port-label" x="70" y="-9">PORT 3</text><text class="port-label" x="70" y="159">PORT 1</text><text class="port-label" x="-32" y="74">PORT 2</text><text class="port-label" x="172" y="74">PORT 4</text>
+          </g>
+        </svg>
+      </div>
+      <footer class="diagram-footer">RF receiver front-end · Dual-polarization LNA and diplexer signal flow</footer>
+    </section>
+    <p class="page-note">Use the horizontal scroll area to inspect the complete circuit on narrower screens.</p>
+  </main>
+
+  <footer class="site-footer">
+    <img src="../assets/images/mcf-logo-transparent.png" alt="" width="58" height="46">
+    <p>MASTER CONTROL FACILITY · HASSAN</p>
+    <span>INDIAN SPACE RESEARCH ORGANISATION</span>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

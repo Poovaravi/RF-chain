@@ -1,0 +1,86 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0a111b; color: #e8f0f7; font-synthesis: none; }
+body { min-width: 320px; min-height: 100vh; margin: 0; padding: 0; background: radial-gradient(ellipse at 50% -20%, #1b3447 0, #0a111b 58%); }
+.page { width: min(100%, 1540px); margin: 0 auto; padding: 34px 20px 28px; }
+.page-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 2px 22px; }
+.eyebrow { margin: 0 0 8px; color: #41d9c2; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.diagram-page-heading { margin: 0; color: #e8f0f7; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; }
+.intro { max-width: 760px; margin: 9px 0 0; color: #9eafbf; font-size: 14px; line-height: 1.55; }
+.position-card { flex: 0 0 auto; max-width: 310px; padding: 13px 16px; border: 1px solid #294052; border-radius: 10px; background: #101d2a; }
+.position-label { display: block; margin-bottom: 6px; color: #8296a9; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+.position-card strong { font-size: 12px; }
+.rf-circuit-back { flex: 0 0 auto; padding: 9px 14px; border: 2px solid #41d9c2; border-radius: 5px; color: #75f0dc; font-weight: 700; text-decoration: none; }
+.rf-circuit-back:hover, .rf-circuit-back:focus-visible { background: #12332f; }
+.diagram-card { overflow: hidden; border: 1px solid #24394b; border-radius: 14px; background: #0e1925; box-shadow: 0 20px 70px #0005; }
+.diagram-toolbar { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-bottom: 1px solid #24394b; }
+.legend { display: flex; align-items: center; gap: 9px; color: #a9b9c8; font-size: 12px; }
+.legend-line { width: 25px; height: 3px; border-radius: 4px; background: #41d9c2; box-shadow: 0 0 10px #41d9c288; }
+.controls { display: flex; gap: 8px; }
+.position-button { padding: 9px 14px; border: 1px solid #385064; border-radius: 7px; background: #142331; color: #b8c6d2; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: .2s ease; }
+.position-button:hover { border-color: #41d9c2; color: #f0fffc; }
+.position-button.active { border-color: #41d9c2; background: #12332f; color: #75f0dc; box-shadow: inset 0 0 0 1px #41d9c233; }
+.position-button:focus-visible, .switch-unit:focus-visible { outline: 3px solid #f8bd68; outline-offset: 4px; }
+.diagram-scroll { overflow: auto; padding: 18px 16px 14px; }
+#receiver-diagram { display: block; width: 100%; min-width: 1420px; height: auto; margin: 0 auto; overflow: visible; }
+.diagram-footer { padding: 13px 20px; border-top: 1px solid #24394b; color: #879bad; text-align: center; font-size: 12px; }
+.page-note { margin: 14px 4px 0; color: #708397; font-size: 11px; text-align: center; }
+#receiver-diagram text { font-family: inherit; text-anchor: middle; pointer-events: none; }
+#receiver-diagram .align-left { text-anchor: start; }
+.wire { fill: none; stroke: #71869b; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.signal-flow { fill: none; stroke: #41d9c2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 8 12; opacity: 0; pointer-events: none; }
+.signal-flow.is-active { animation: signal-flow 1.35s linear infinite; opacity: .95; }
+.equipment { fill: #172b3b; stroke: #6d879a; stroke-width: 2; }
+.equipment-name { fill: #e3edf5; font-size: 17px; font-weight: 800; letter-spacing: .04em; }
+.equipment-detail { fill: #8fa3b5; font-size: 12px; }
+.small-equipment-name { font-size: 14px; }
+.antenna-symbol { fill: none; stroke: #9db1c2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.antenna-inner { stroke-width: 2; }
+.junction { fill: #41d9c2; stroke: #0e1925; stroke-width: 2; }
+.small-component { fill: #233e50; stroke: #819aac; stroke-width: 2; }
+.small-name { fill: #e6eff6; font-size: 10px; font-weight: 800; }
+.wire-label { fill: #a9bdcc; font-size: 13px; font-weight: 700; }
+.section-title { fill: #e4edf5; font-size: 17px; font-weight: 800; letter-spacing: .08em; }
+.switch-unit { cursor: pointer; }
+.switch-housing { fill: #132432; stroke: #7892a5; stroke-width: 2.5; transition: stroke .2s ease; }
+.switch-cavity { fill: #0e1925; stroke: #7892a5; stroke-width: 2.5; pointer-events: none; }
+.switch-unit:hover .switch-housing, .switch-unit:hover .switch-cavity { stroke: #41d9c2; }
+.switch-caption { fill: #e3edf5; font-size: 17px; font-weight: 800; letter-spacing: .1em; }
+.port-label { fill: #a9bdcc; font-size: 11px; font-weight: 800; }
+.port-dot { r: 8px; fill: #41d9c2; stroke: #0e1925; stroke-width: 2.5; }
+.switch-unit:hover .port-dot { filter: drop-shadow(0 0 5px #41d9c2); }
+.switch-route { fill: none; stroke-width: 7; stroke-linecap: round; transition: opacity .2s ease; pointer-events: none; }
+.switch-route.signal-active { stroke-dasharray: 6 8; animation: signal-flow 1.1s linear infinite; filter: drop-shadow(0 0 4px currentColor); }
+.route-one { stroke: #41d9c2; opacity: 0; }
+.route-two { stroke: #ffb454; opacity: 0; }
+.switch-unit.position-1 .route-one, .switch-unit.position-2 .route-two { opacity: 1; }
+.switch-hint { fill: #8298aa; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.amplifier rect { fill: #20394b; stroke: #89a3b6; stroke-width: 2; }
+.amplifier path { fill: #17372f; stroke: #41d9c2; stroke-width: 2; }
+.amp-label { fill: #e2ecf4; font-size: 13px; font-weight: 800; }
+.receiver-housing { fill: #101f2c; stroke: #526b7e; stroke-width: 2; }
+.receiver-title { font-size: 16px; }
+.lane-divider { stroke: #344b5d; stroke-width: 2; stroke-dasharray: 7 8; }
+.lane-label { fill: #75e6d4; font-size: 15px; font-weight: 800; letter-spacing: .1em; }
+.processing-block { fill: #172b3b; stroke: #6d879a; stroke-width: 2; }
+.lane-block { fill: #142838; }
+.lane-stage { fill: #e3edf5; font-size: 14px; font-weight: 800; }
+.lane-core { stroke-width: 2.5; }
+.coupling-wire { stroke-width: 3; }
+.coupling-dot { fill: #ffb454; stroke: #ffe0b0; stroke-width: 2; }
+.coupling-label { fill: #ffcf8b; font-size: 12px; font-weight: 800; }
+.block-name { fill: #e3edf5; font-size: 19px; font-weight: 800; }
+.combiner { fill: #ffb454; stroke: #ffe0b0; stroke-width: 2; }
+.output-box { fill: #17372f; stroke: #41d9c2; stroke-width: 2; }
+@keyframes signal-flow { to { stroke-dashoffset: -40; } }
+@media (max-width: 760px) {
+  .page { padding: 24px 12px 20px; }
+  .page-header { align-items: stretch; flex-direction: column; gap: 15px; margin-bottom: 17px; }
+  .position-card { max-width: none; }
+  .diagram-toolbar { align-items: flex-start; flex-direction: column; padding: 14px; }
+  .controls { width: 100%; }
+  .position-button { flex: 1; padding-inline: 7px; font-size: 11px; }
+  .diagram-scroll { padding: 10px 8px; }
+  #receiver-diagram { width: 1900px; min-width: 1900px; max-width: none; }
+  .diagram-footer { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .page *, .page *::before, .page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
